@@ -1690,6 +1690,15 @@ html{scrollbar-width:thin;scrollbar-color:#777 #090909}html::-webkit-scrollbar{w
     padding: 0 14px 0 18px;
     transform: translateY(10px);
   }
+  .site-header.is-scrolled .nav-availability {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .site-header.is-scrolled .nav-availability:hover {
+    background: transparent;
+    border-color: transparent;
+  }
   .site-header.is-scrolled .nav-links {
     top: calc(100% + 10px);
     left: 0;
