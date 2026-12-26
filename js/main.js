@@ -277,3 +277,32 @@ if (galleryLinks.length) {
   nextBtn.hidden = single;
 }
 
+// Thin reading progress bar on case study pages
+if (document.querySelector('.case-overview')) {
+  const bar = document.createElement('div');
+  bar.className = 'reading-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.append(bar);
+
+  let tick = false;
+  const updateProgress = () => {
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+    bar.style.transform = `scaleX(${ratio})`;
+    tick = false;
+  };
+  updateProgress();
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!tick) {
+        tick = true;
+        requestAnimationFrame(updateProgress);
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', updateProgress, { passive: true });
+}
+

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://evan-julian.github.io/Portfolio-Website/sitemap.xml
