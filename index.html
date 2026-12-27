@@ -639,14 +639,72 @@
             >evanpriyasa.id@gmail.com <span>↗︎</span></a
           >
           <div class="contact-bottom">
-            <span>Let’s make something meaningful.</span
-            ><a
-              href="assets/Muhammad-Evan-Julian-Priyasa-CV.pdf"
-              target="_blank"
-              rel="noopener"
-              >Download my CV ↗︎</a
-            >
+            <span>Let’s make something meaningful.</span>
+            <div class="contact-quick-actions">
+              <button
+                class="copy-email-btn"
+                type="button"
+                data-copy-email="evanpriyasa.id@gmail.com"
+              >
+                Copy email
+              </button>
+              <a
+                href="assets/Muhammad-Evan-Julian-Priyasa-CV.pdf"
+                target="_blank"
+                rel="noopener"
+                >Download my CV ↗︎</a
+              >
+            </div>
           </div>
+          <form
+            class="contact-form"
+            action="https://formspree.io/f/xwlbayre"
+            method="POST"
+            id="contact-form"
+          >
+            <div class="contact-form-row">
+              <label class="contact-field">
+                <span>NAME</span>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Your name"
+                  required
+                  autocomplete="name"
+                />
+              </label>
+              <label class="contact-field">
+                <span>EMAIL</span>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                  autocomplete="email"
+                />
+              </label>
+            </div>
+            <label class="contact-field">
+              <span>MESSAGE</span>
+              <textarea
+                name="message"
+                rows="4"
+                placeholder="Tell me about your project or opportunity..."
+                required
+              ></textarea>
+            </label>
+            <div class="contact-form-footer">
+              <button class="contact-submit" type="submit">
+                Send message <span aria-hidden="true">↗︎</span>
+              </button>
+              <p
+                class="contact-form-status"
+                id="contact-form-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </div>
+          </form>
           <nav class="social-links" aria-label="Social links">
             <a
               class="social-button"

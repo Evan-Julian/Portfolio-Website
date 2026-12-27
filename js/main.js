@@ -306,3 +306,83 @@ if (document.querySelector('.case-overview')) {
   window.addEventListener('resize', updateProgress, { passive: true });
 }
 
+// Copy email button with subtle toast notification
+const copyEmailButtons = document.querySelectorAll('[data-copy-email]');
+if (copyEmailButtons.length) {
+  const toast = document.createElement('div');
+  toast.className = 'copy-toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  document.body.append(toast);
+
+  let toastTimer = 0;
+  const showToast = (message) => {
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2200);
+  };
+
+  copyEmailButtons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.copyEmail || '';
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast('Email copied to clipboard');
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.append(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+        showToast('Email copied to clipboard');
+      }
+    });
+  });
+}
+
+// AJAX Formspree contact form submission
+const contactForm = document.querySelector('#contact-form');
+const contactStatus = document.querySelector('#contact-form-status');
+if (contactForm && contactStatus) {
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    contactStatus.textContent = '';
+    contactStatus.classList.remove('is-error');
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: contactForm.method || 'POST',
+        body: new FormData(contactForm),
+        headers: { Accept: 'application/json' },
+      });
+      if (response.ok) {
+        contactForm.reset();
+        contactStatus.textContent = 'Thanks! Your message has been sent.';
+      } else {
+        contactStatus.textContent = 'Something went wrong. Please email me directly.';
+        contactStatus.classList.add('is-error');
+      }
+    } catch {
+      contactStatus.textContent = 'Network error. Please try again or email me directly.';
+      contactStatus.classList.add('is-error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    }
+  });
+}
+
